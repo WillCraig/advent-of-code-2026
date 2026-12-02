@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+
+if [[ $# -ne 1 ]]; then
+  echo "usage: ./newday N" >&2
+  exit 1
+fi
+
+if ! [[ "$1" =~ ^[0-9]+$ ]]; then
+  echo "usage: ./newday N" >&2
+  exit 1
+fi
+
+day=$((10#$1))
+if (( day < 1 || day > 12 )); then
+  echo "Advent of Code 2026 has 12 days. Use a number from 1 to 12." >&2
+  exit 1
+fi
+
+padded=$(printf '%02d' "$day")
+main="src/main/java/aoc/day${padded}/Day${padded}.java"
+test="src/test/java/aoc/day${padded}/Day${padded}Test.java"
+
+if [[ -e "$main" || -e "$test" ]]; then
+  echo "Day ${day} already exists." >&2
+  exit 1
+fi
+
+mkdir -p "src/main/java/aoc/day${padded}" "src/test/java/aoc/day${padded}"
+sed -e "s/DayNN/Day${padded}/g" -e "s/dayNN/day${padded}/g" -e "s/__DAY__/${day}/g" \
+  templates/DayNN.java > "$main"
+sed -e "s/DayNN/Day${padded}/g" -e "s/dayNN/day${padded}/g" \
+  templates/DayNNTest.java > "$test"
+
+echo "Created ${main}"
+echo "Created ${test}"

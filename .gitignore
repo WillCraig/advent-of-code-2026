@@ -1,0 +1,27 @@
+# Gradle
+.gradle/
+build/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Eclipse / VS Code (Codespaces may create these locally)
+.classpath
+.project
+.settings/
+.vscode/
+bin/
+
+# Personal Advent of Code inputs — please don't publish these
+/inputs/
+
+# Session cookie and local env
+.env
+.aoc-session
+
+.DS_Store
+*.class

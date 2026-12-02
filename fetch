@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+
+if [[ $# -ne 1 ]]; then
+  echo "usage: ./fetch N" >&2
+  exit 1
+fi
+
+if ! [[ "$1" =~ ^[0-9]+$ ]]; then
+  echo "usage: ./fetch N" >&2
+  exit 1
+fi
+
+day=$((10#$1))
+if (( day < 1 || day > 12 )); then
+  echo "Advent of Code 2026 has 12 days. Use a number from 1 to 12." >&2
+  exit 1
+fi
+
+if [[ -z "${AOC_SESSION:-}" ]]; then
+  echo "Set AOC_SESSION to your adventofcode.com session cookie." >&2
+  echo "In the browser: DevTools > Application > Cookies > session." >&2
+  echo "Do not commit that value." >&2
+  exit 1
+fi
+
+padded=$(printf '%02d' "$day")
+mkdir -p inputs
+out="inputs/day${padded}.txt"
+
+curl -fsSL \
+  --cookie "session=${AOC_SESSION}" \
+  -A "github.com/WillCraig/advent-of-code-2026 by 24501963+WillCraig@users.noreply.github.com" \
+  "https://adventofcode.com/2026/day/${day}/input" \
+  -o "$out"
+
+echo "Wrote ${out}"

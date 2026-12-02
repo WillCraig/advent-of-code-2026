@@ -1,0 +1,29 @@
+{
+  "name": "Advent of Code 2026",
+  "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "none",
+      "installMaven": "false",
+      "installGradle": "true"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vscjava.vscode-gradle"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "src/main/java/aoc/day01/Day01.java",
+        "src/test/java/aoc/day01/Day01Test.java"
+      ]
+    }
+  },
+  "postCreateCommand": "./gradlew test",
+  "hostRequirements": {
+    "cpus": 2
+  }
+}
