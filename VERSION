@@ -1,0 +1,7 @@
+# Checked-in version baseline for the current MAJOR.MINOR line.
+# PATCH is calculated from git by scripts/version.ts (see AGENTS.md);
+# never hand-bump PATCH. This file changes only on a deliberate
+# MINOR or MAJOR bump.
+MAJOR_MINOR=0.0
+BASELINE_COMMIT=c08eae2a3394ff0f2f27dc817a31de7e7c3c9d90
+STARTING_PATCH=1
