@@ -1,0 +1,9 @@
+{
+  "name": "advent-of-code-2026",
+  "private": true,
+  "scripts": {
+    "version": "bun scripts/version.ts",
+    "version:check": "bun scripts/version.ts --check",
+    "test": "bun test"
+  }
+}
