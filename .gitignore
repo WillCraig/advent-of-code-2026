@@ -16,12 +16,18 @@ out/
 .vscode/
 bin/
 
-# Personal Advent of Code inputs — please don't publish these
+# Personal Advent of Code inputs — please don't publish these (public repo)
 /inputs/
+inputs/*.txt
+day*.txt
 
-# Session cookie and local env
+# Session cookie, local env, and aoc-cli cache — never commit
 .env
+*.session
+.adventofcode.session
 .aoc-session
+.aoc/
+.aoc-cache/
 
 .DS_Store
 *.class
