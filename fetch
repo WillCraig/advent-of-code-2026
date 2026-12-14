@@ -18,8 +18,14 @@ if (( day < 1 || day > 12 )); then
   exit 1
 fi
 
-if [[ -z "${AOC_SESSION:-}" ]]; then
-  echo "Set AOC_SESSION to your adventofcode.com session cookie." >&2
+session_file="${HOME}/.adventofcode.session"
+session="${AOC_SESSION:-}"
+if [[ -z "$session" && -f "$session_file" && -r "$session_file" ]]; then
+  session=$(tr -d '[:space:]' < "$session_file")
+fi
+
+if [[ -z "$session" ]]; then
+  echo "Set AOC_SESSION or save your adventofcode.com session cookie to ~/.adventofcode.session." >&2
   echo "In the browser: DevTools > Application > Cookies > session." >&2
   echo "Do not commit that value." >&2
   exit 1
@@ -30,7 +36,7 @@ mkdir -p inputs
 out="inputs/day${padded}.txt"
 
 curl -fsSL \
-  --cookie "session=${AOC_SESSION}" \
+  --cookie "session=${session}" \
   -A "github.com/WillCraig/advent-of-code-2026 by 24501963+WillCraig@users.noreply.github.com" \
   "https://adventofcode.com/2026/day/${day}/input" \
   -o "$out"

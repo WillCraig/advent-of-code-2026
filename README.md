@@ -31,7 +31,13 @@ export AOC_SESSION=your_session_cookie   # never commit this
 ./fetch 1
 ```
 
+If `AOC_SESSION` is unset, `./fetch` falls back to `~/.adventofcode.session` (the file `aoc-cli` uses).
+
 The session cookie is in the browser under DevTools → Application → Cookies → `session` on adventofcode.com.
+
+## Drop-in starter kit (copy-paste, no clone)
+
+If you can't clone the repo (e.g. setting up a fresh IntelliJ project by hand), see [`starter/`](starter/README.md) for a zero-dependency JDK 17+ starter with a built-in example self-check and an optional JUnit 5 test file.
 
 ## Coding from iPad
 
