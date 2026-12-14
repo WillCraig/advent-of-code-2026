@@ -17,7 +17,8 @@ out/
 bin/
 
 # Personal Advent of Code inputs — please don't publish these
-/inputs/
+inputs/
+input/
 
 # Session cookie and local env
 .env
