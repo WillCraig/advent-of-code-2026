@@ -37,7 +37,7 @@ The session cookie is in the browser under DevTools → Application → Cookies 
 
 ## Drop-in starter kit (copy-paste, no clone)
 
-If you can't clone the repo (e.g. setting up a fresh IntelliJ project by hand), see [`starter/`](starter/README.md) for a zero-dependency JDK 17+ starter with a built-in example self-check and an optional JUnit 5 test file.
+If you can't clone the repo (e.g. setting up a fresh IntelliJ project by hand), see [`starter/`](starter/README.md) for a zero-dependency single-file JDK 17+ starter.
 
 ## Coding from iPad
 
