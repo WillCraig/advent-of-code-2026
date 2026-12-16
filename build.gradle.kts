@@ -1,3 +1,8 @@
+// ARCHIVE / home-only layout — NOT the work workflow. The standalone/
+// single-file DayNNStandalone.java files are the primary workflow and the
+// single source of truth (see README.md). Do not develop new days here
+// unless you are deliberately reviving the Gradle layout at home.
+
 plugins {
     application
 }
