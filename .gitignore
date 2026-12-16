@@ -18,6 +18,8 @@ bin/
 
 # Personal Advent of Code inputs — please don't publish these (public repo)
 /inputs/
+inputs/
+input/
 inputs/*.txt
 day*.txt
 

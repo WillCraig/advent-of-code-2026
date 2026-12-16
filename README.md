@@ -96,6 +96,10 @@ aoc calendar --year 2026
 The cookie **never** goes on the work machine and **never** gets committed.
 It lives only in that file, on home machines only.
 
+If `AOC_SESSION` is unset, `./fetch` falls back to `~/.adventofcode.session` (the file `aoc-cli` uses).
+
+The session cookie is in the browser under DevTools → Application → Cookies → `session` on adventofcode.com.
+
 ## Archive: the Gradle layout (home-only, not the work workflow)
 
 `src/`, `build.gradle.kts`, and the old `./newday` / `./fetch` scripts are the
@@ -108,3 +112,11 @@ For reference only, the old layout was: `./newday 2` to scaffold a Gradle day,
 `./gradlew test`, `./gradlew run -Pday=1`, and `./fetch 1` with
 `AOC_SESSION=...` exported (never commit that). Personal inputs go in
 `inputs/dayNN.txt`, which is gitignored.
+
+## Archive: drop-in starter kit (copy-paste, no clone)
+
+If you can't clone the repo (e.g. setting up a fresh IntelliJ project by hand), see [`starter/`](starter/README.md) for a zero-dependency single-file JDK 17+ starter. This is an earlier copy-paste alternative kept for reference — `standalone/` above is the primary workflow.
+
+## Coding from iPad
+
+Open the repo on [github.com/WillCraig/advent-of-code-2026](https://github.com/WillCraig/advent-of-code-2026), then **Code → Codespaces → Create codespace on main**. The 2-core machine is enough. Stop the codespace when you're done to save free hours.
