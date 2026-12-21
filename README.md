@@ -15,6 +15,7 @@ Puzzles live at [adventofcode.com/2026](https://adventofcode.com/2026). Don't co
 - Tests: the green arrows in `Day01Test`, or `./gradlew test`
 - Day 1's `main`: run it from the gutter in IntelliJ, or `./gradlew run -Pday=1`
 - Put your personal input in `inputs/day01.txt` (that folder is gitignored)
+- API docs for the helpers: hover any `Input` method in IntelliJ, or `./gradlew javadoc` and open `build/docs/javadoc/index.html`
 
 `part1` and `part2` return `long`. Switch them to `String` if a later puzzle needs it.
 
